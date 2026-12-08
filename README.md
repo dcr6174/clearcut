@@ -6,6 +6,14 @@ CLEARCUT is a local-first AI background remover built for the browser. It is a r
 
 > Privacy wording matters: images are processed in your browser and are not sent to a CLEARCUT backend. The first run downloads model files from Hugging Face. The app therefore does **not** claim to be "100% offline".
 
+## Screenshots
+
+| Home | Editor | Mobile |
+|---|---|---|
+| ![Home](docs/screenshots/home-desktop-light.png) | ![Editor with a finished cutout](docs/screenshots/editor-result-desktop-light.png) | ![Mobile editor, dark mode](docs/screenshots/editor-result-mobile-dark.png) |
+
+More states (processing, errors, settings, compare) live in [`docs/screenshots`](docs/screenshots). The editor shots use the bundled sample image (`public/sample.jpg`), which the app also offers as "Try a sample".
+
 ## What works
 
 - Real MODNet inference through Transformers.js
