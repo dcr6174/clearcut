@@ -1,6 +1,6 @@
 # CLEARCUT
 
-**Remove the background. Keep the subject.**
+Create a transparent cutout from a PNG, JPEG or WebP up to 25 MB. Choose **Try a sample** or select an image, allow the first model download, then check the edges before exporting a PNG. If the file is empty, get a complete copy and select it again.
 
 CLEARCUT is a local-first AI background remover built for the browser. It is a real React + TypeScript app, not a static demo: choose an image, run the model in a Web Worker, inspect the alpha cutout, set a background, compare, and export.
 
@@ -60,7 +60,7 @@ You need Node.js 20 or newer.
 ```bash
 git clone https://github.com/dcr6174/clearcut.git
 cd clearcut
-npm install
+npm ci
 npm run dev
 ```
 

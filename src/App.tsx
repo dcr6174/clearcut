@@ -120,7 +120,10 @@ function App() {
   const trySample = useCallback(async () => {
     setError('');
     try {
-      const blob = await (await fetch(SAMPLE_URL)).blob();
+      const response = await fetch(SAMPLE_URL);
+      if (!response.ok) throw new Error('Sample unavailable');
+      const blob = await response.blob();
+      if (blob.type !== 'image/jpeg') throw new Error('Unexpected sample format');
       accept(new File([blob], 'sample-portrait.jpg', { type: 'image/jpeg' }));
     } catch {
       setError('Could not load the sample image. Check your connection, or choose your own image.');

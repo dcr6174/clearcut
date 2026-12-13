@@ -42,3 +42,7 @@ describe('isTypingTarget', () => {
     expect(isTypingTarget({} as any)).toBe(false);
   });
 });
+
+it('rejects empty images before loading a model', () => {
+  expect(validateImage({ type: 'image/jpeg', size: 0 })).toMatch(/empty/i);
+});

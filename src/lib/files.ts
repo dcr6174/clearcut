@@ -6,6 +6,7 @@ export function validateImage(file: { type: string; size: number }): string | nu
   if (!(ACCEPTED_TYPES as readonly string[]).includes(file.type)) {
     return 'Use a PNG, JPG, or WEBP image.';
   }
+  if (file.size === 0) return 'This image is empty. Choose a complete PNG, JPG, or WEBP file.';
   if (file.size > MAX_IMAGE_BYTES) {
     return 'This image is too large to process safely on this device. Try a file under 25 MB.';
   }
