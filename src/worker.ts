@@ -38,7 +38,7 @@ self.onmessage = async (e: MessageEvent) => {
         status: 'loading',
         progress: 4,
         message: `Downloading model once · ${formatMB(MODEL_BYTES)}`,
-        detail: `${formatMB(MODEL_BYTES)} model · one-time download, then it runs on your device`,
+        detail: `${formatMB(MODEL_BYTES)} model · one-time download, usually a minute or two`,
       },
     });
     if (!remover) {
