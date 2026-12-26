@@ -24,6 +24,20 @@ export function formatWait(seconds: number): string {
   return minutes <= 1 ? 'about a minute' : `about ${minutes} min`;
 }
 
+/** Adds up the per-file progress events; the model size is the floor for the total. */
+export function sumDownloads(files: Iterable<{ loaded: number; total: number }>): {
+  loaded: number;
+  total: number;
+} {
+  let loaded = 0;
+  let total = 0;
+  for (const file of files) {
+    loaded += file.loaded;
+    total += file.total;
+  }
+  return { loaded, total: Math.max(total, MODEL_BYTES) };
+}
+
 export function downloadMessage({ loaded, total }: DownloadStats): string {
   if (loaded <= 0 || loaded >= total * 0.999) return `Downloading model once · ${formatMB(total)}`;
   return `Downloading model once · ${formatMB(loaded)} of ${formatMB(total)}`;

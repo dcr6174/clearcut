@@ -1,6 +1,6 @@
 /// <reference lib="webworker" />
 import { pipeline, env, RawImage } from '@huggingface/transformers';
-import { MODEL_BYTES, downloadDetail, downloadMessage, formatMB } from './lib/download';
+import { MODEL_BYTES, downloadDetail, downloadMessage, formatMB, sumDownloads } from './lib/download';
 env.allowLocalModels = false;
 env.useBrowserCache = true;
 let remover: any;
@@ -16,13 +16,7 @@ function trackDownload(event: any) {
     if (typeof event.total === 'number' && event.total > 0) file.total = event.total;
     downloads.set(event.file, file);
   }
-  let loaded = 0;
-  let total = 0;
-  downloads.forEach((file) => {
-    loaded += file.loaded;
-    total += file.total;
-  });
-  return { loaded, total: total || MODEL_BYTES, elapsedMs: Date.now() - downloadStart };
+  return { ...sumDownloads(downloads.values()), elapsedMs: Date.now() - downloadStart };
 }
 self.onmessage = async (e: MessageEvent) => {
   const { id, type } = e.data;

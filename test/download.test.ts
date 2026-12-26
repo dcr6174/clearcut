@@ -6,6 +6,7 @@ import {
   estimateSecondsLeft,
   formatMB,
   formatWait,
+  sumDownloads,
 } from '../src/lib/download';
 
 describe('formatMB', () => {
@@ -52,5 +53,19 @@ describe('download copy', () => {
     const stats = { loaded: 20e6, total: MODEL_BYTES, elapsedMs: 20_000 };
     expect(downloadMessage(stats)).toBe('Downloading model once · 20 MB of 44 MB');
     expect(downloadDetail(stats)).toBe('44 MB model · about 25 s left');
+  });
+});
+
+describe('sumDownloads', () => {
+  it('never reports less than the model size while only a config file is known', () => {
+    expect(sumDownloads([{ loaded: 0, total: 27 }])).toEqual({ loaded: 0, total: MODEL_BYTES });
+  });
+  it('adds every file once they are known', () => {
+    expect(
+      sumDownloads([
+        { loaded: 20e6, total: MODEL_BYTES },
+        { loaded: 27, total: 27 },
+      ]),
+    ).toEqual({ loaded: 20e6 + 27, total: MODEL_BYTES + 27 });
   });
 });
