@@ -2,6 +2,8 @@ export type Progress = {
   status: 'loading' | 'processing' | 'done' | 'error';
   progress?: number;
   message?: string;
+  /** A second line of context, such as the model download size and time left. */
+  detail?: string;
 };
 export interface BackgroundRemovalProvider {
   removeBackground(

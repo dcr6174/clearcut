@@ -412,7 +412,7 @@ function App() {
                       <i style={{ width: (progress?.progress || 0) + '%' }} />
                     </div>
                     <div className="processing-row">
-                      <small>The first run downloads the model once.</small>
+                      <small>{progress?.detail || 'The first run downloads the model once.'}</small>
                       <button className="btn ghost sm" onClick={() => abort.current?.abort()}>
                         Cancel
                       </button>
